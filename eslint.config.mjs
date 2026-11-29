@@ -17,7 +17,6 @@ const eslintConfig = defineConfig([
     // Hasil pengujian.
     "coverage/**",
     "test-results/**",
-    "blob-report/**",
   ]),
 ]);
 
