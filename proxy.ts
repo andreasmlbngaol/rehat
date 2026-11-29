@@ -80,7 +80,8 @@ export async function proxy(request: NextRequest) {
     pathname === "/verify-email";
   const isDashboard =
     pathname.startsWith("/dashboard") ||
-    pathname.startsWith("/counselor") ||
+    pathname === "/counselor" ||
+    pathname.startsWith("/counselor/") ||
     pathname.startsWith("/admin");
 
   function redirectTo(target: string) {
