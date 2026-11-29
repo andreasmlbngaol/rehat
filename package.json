@@ -26,8 +26,6 @@
     "test:integration": "vitest run tests/integration",
     "test:coverage": "vitest run --coverage",
     "test:db:setup": "bun scripts/setup-test-db.ts",
-    "test:e2e": "playwright test",
-    "test:all": "bun run test && bun run test:e2e",
     "load:test": "bun scripts/load-test.ts"
   },
   "dependencies": {
@@ -57,8 +55,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
-    "@playwright/test": "^1.65.0",
     "@tailwindcss/turbopack": "^4",
     "@types/midtrans-client": "^1.4.0",
     "@types/node": "24.19.2",

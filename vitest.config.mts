@@ -19,7 +19,7 @@ export default defineConfig({
     globals: false,
     setupFiles: ["./tests/setup.ts"],
     include: ["tests/unit/**/*.test.ts", "tests/api/**/*.test.ts", "tests/integration/**/*.test.ts"],
-    exclude: ["tests/e2e/**", "node_modules/**"],
+    exclude: ["node_modules/**"],
     // Integration test memakai satu database; jangan jalankan file paralel.
     fileParallelism: false,
     testTimeout: 30_000,

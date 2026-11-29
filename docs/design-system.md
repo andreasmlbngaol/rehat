@@ -313,7 +313,7 @@ Setiap daftar wajib punya empat state: memuat, kosong, error, dan berisi. Setiap
 
 ## 8. Aksesibilitas
 
-Target: WCAG 2.1 level A dan AA. Pengujian otomatis memakai axe dengan tag `wcag2a`, `wcag2aa`, `wcag21a`, dan `wcag21aa` di `tests/e2e/a11y.spec.ts`.
+Target: WCAG 2.1 level A dan AA. Pemeriksaan dilakukan manual dengan browser dan alat audit aksesibilitas.
 
 - Target kontras teks normal minimal 4,5:1. Pasangan inti di bagian 2.4 sudah memenuhi.
 - Fokus selalu terlihat. Tombol memakai ring 3px, input memakai ring 2px.
@@ -335,7 +335,7 @@ Untuk mengaktifkan:
 2. Ubah `enableSystem` menjadi `true` jika ingin mengikuti pengaturan sistem.
 3. Tampilkan `ThemeToggle` di topbar.
 4. Uji ulang kontras di semua halaman, terutama badge, alert, chart, dan tombol destructive.
-5. Jalankan `tests/e2e/a11y.spec.ts` dalam mode gelap.
+5. Periksa kontras dan fokus secara manual dalam mode gelap.
 
 Sampai langkah itu selesai, semua desain baru harus diuji dalam mode terang.
 

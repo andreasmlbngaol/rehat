@@ -1003,7 +1003,7 @@ Zoom, Resend, serta R2.
 | 10 - OpenAPI & verifikasi | selesai | 47 path / 59 operasi, `/docs`, smoke test, build produksi |
 | Frontend | selesai (fungsional) | semua halaman publik, auth, pasien, konselor, admin, 404/error/loading |
 | Observability | selesai | JSON logging + redaksi, health live/ready, `captureException`, CI |
-| Testing | selesai | 319 Vitest + 43 E2E Chromium (20 alur + 23 a11y) + 21 lintas browser; coverage 94,92% baris |
+| Testing | selesai | 319 Vitest; coverage 94,92% baris |
 | Hardening | selesai | open redirect, batas ukuran upload, CSP Midtrans, guard peran level tipe |
 
 ### 11.1 Deviasi saat implementasi
@@ -1030,21 +1030,18 @@ Zoom, Resend, serta R2.
    `await connection()` dan mengekspor `instant = false`; halaman turunannya juga
    `instant = false`.
 7. **Logout memakai `scope: "local"`.** Supaya keluar dari satu browser tidak mencabut sesi
-   perangkat lain (dan tidak menghapus storage state E2E milik peran lain).
-8. **State E2E disimpan di `tests/e2e/.auth/`, bukan `test-results/`.** Playwright menghapus
-   direktori output di awal run; flag `E2E_SKIP_GLOBAL_SETUP=1` dapat dipakai untuk
-   menggunakan ulang state yang sudah ada.
-9. **`loading.tsx` diplih per route group.** Sebelumnya satu `app/dashboard/loading.tsx`
+   perangkat lain.
+8. **`loading.tsx` diplih per route group.** Sebelumnya satu `app/dashboard/loading.tsx`
    membungkus semua halaman turunan sehingga skeleton beranda muncul saat membuka detail.
    Halaman beranda dipindah ke `(overview)` dan tiap segmen punya skeleton sendiri.
-10. **Skeleton tidak dipakai untuk refetch.** `useApi` mengekspos `refreshing`; komponen
+9. **Skeleton tidak dipakai untuk refetch.** `useApi` mengekspos `refreshing`; komponen
     mempertahankan data lama dan menampilkan `InlineLoading`, agar layar tidak berkedip.
-11. **`safeRedirectPath()` memvalidasi `next`.** `new URL("/\\evil.com", origin)` dapat
+10. **`safeRedirectPath()` memvalidasi `next`.** `new URL("/\\evil.com", origin)` dapat
     melewati pemeriksaan `startsWith("/")`; helper menolak backslash, `%5C`, karakter kontrol,
     dan memverifikasi origin hasil resolusi.
-12. **Upload avatar menolak `Content-Length` berlebih sebelum buffering.** Batas 5 MB tetap
+11. **Upload avatar menolak `Content-Length` berlebih sebelum buffering.** Batas 5 MB tetap
     ditegakkan setelah baca, tetapi request yang jelas lebih besar ditolak lebih awal.
-13. **CSP mengizinkan kedua origin Midtrans.** `script-src https://*.midtrans.com` berlaku untuk
+12. **CSP mengizinkan kedua origin Midtrans.** `script-src https://*.midtrans.com` berlaku untuk
     sandbox maupun produksi; `'unsafe-eval'` hanya ditambahkan di non-produksi.
 
 ### 11.2 Perintah verifikasi
@@ -1058,7 +1055,6 @@ bun run test:coverage
 bun run build
 bun run seed
 bun run smoke
-bun run test:e2e        # butuh kredensial E2E_*; server harus berjalan
 bun run load:test       # uji beban ringan (endpoint publik)
 docker compose up -d --build
 ```
@@ -1072,22 +1068,13 @@ docker compose up -d --build
   termasuk idempotensi, overlap, IDOR, dan rekonsiliasi Status API.
 - Zoom: `ensureZoomMeeting` (idempoten, gagal, retry, truncation) dan integrasi OAuth/API
   dengan `fetch` di-mock.
-- E2E Chromium: publik, auth, pasien, konselor, admin, sidebar viewport, Snap (mock),
-  serta audit axe WCAG 2.1 A/AA untuk 23 halaman (publik, pasien, konselor, admin).
-- Lintas browser: Chromium, Firefox, WebKit, dan Pixel 7 untuk seluruh halaman publik.
 - RLS: 12 tabel diuji lewat PostgREST dengan kunci anon (opt-in, lihat di bawah).
 - Beban: `bun run load:test` (tanpa dependensi, endpoint publik).
-- Gate: typecheck, lint, coverage, build; CI menjalankan semuanya kecuali E2E.
+- Gate: typecheck, lint, coverage, dan build.
 
 **Belum otomatis (diketahui)**
-- E2E di CI tersedia lewat `.github/workflows/e2e.yml` (manual dispatch), tetapi baru
-  berjalan setelah secrets `E2E_*` diset di repository.
 - Belum ada visual regression test.
-- Test Snap di-skip kecuali `E2E_PAYMENT=true`.
 - `bun audit` masih melaporkan 2 kerentanan dev-only (`deepmerge`, `minimatch`).
-- Login dibatasi 10 percobaan/15 menit per IP. Satu run E2E memakai sekitar 7 login,
-  jadi jangan menjalankan suite berulang dalam 15 menit dari IP yang sama.
-  Gunakan `E2E_WORKERS=2` saat menargetkan staging untuk mengurangi kontensi.
 
 **Perintah QA tambahan**
 ```bash

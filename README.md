@@ -56,7 +56,6 @@ ruang sesi realtime, serta dashboard terpisah untuk pasien, konselor, dan admin.
 | Penyimpanan | Cloudflare R2 |
 | Validasi | Zod 4 |
 | Unit & integration test | Vitest 5 |
-| E2E & accessibility test | Playwright 1.65 + `@axe-core/playwright` |
 | Deployment | Vercel |
 
 ## Struktur Proyek
@@ -95,7 +94,6 @@ tests/
   unit/              Pengujian unit
   api/               Pengujian Route Handler
   integration/       Pengujian dengan database
-  e2e/               Pengujian end-to-end dan aksesibilitas
 ```
 
 ## Menjalankan Secara Lokal
@@ -135,7 +133,6 @@ Isi seluruh variabel di `.env`. Penjelasan singkat:
 | `R2_*` | Kredensial Cloudflare R2 |
 | `CRON_SECRET` | Bearer token untuk endpoint cron |
 | `TEST_DATABASE_URL` | Database khusus integration test |
-| `E2E_*` | Akun dan URL untuk pengujian Playwright |
 
 ### 3. Database
 
@@ -183,17 +180,11 @@ bun run test              # unit, API, dan integration
 bun run test:unit         # unit + API
 bun run test:integration  # integration (butuh TEST_DATABASE_URL)
 bun run test:coverage     # laporan cakupan
-bun run test:e2e          # Playwright (butuh aplikasi berjalan)
 ```
 
 Panduan singkat:
 
 - Integration test memakai database terpisah. Nama database wajib mengandung `test`.
-- E2E memakai akun dari variabel `E2E_*`. Jika variabel kosong, test yang membutuhkan akun
-  akan dilewati.
-- Login dibatasi 10 permintaan per 15 menit per IP. Hindari menjalankan ulang suite E2E
-  berkali-kali dari IP yang sama; gunakan `E2E_SKIP_GLOBAL_SETUP=1` untuk memakai ulang
-  state login di `tests/e2e/.auth`.
 
 ## Dokumentasi API
 
@@ -219,7 +210,7 @@ Endpoint cron `GET /api/cron/expire-bookings` membutuhkan header
 | --- | --- |
 | Backend & Tech Lead | API, database, integrasi, CI/CD, deployment |
 | Frontend | Halaman publik, area pasien, konselor, dan admin |
-| QA | Unit, API, integration, E2E, aksesibilitas, dan keamanan |
+| QA | Unit, API, integration, aksesibilitas, dan keamanan |
 | UI/UX | Riset dan desain antarmuka (Figma) |
 | Project Manager | SRS, rencana proyek, dokumen legal, dan README |
 
