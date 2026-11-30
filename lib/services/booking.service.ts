@@ -211,13 +211,13 @@ export async function createBooking(input: {
 
     if (patientOverlap) {
       throw errors.conflict(
-        "Anda sudah memiliki sesi terkonfirmasi pada waktu tersebut.",
+        "Anda sudah punya pemesanan di jam ini. Selesaikan pembayarannya lebih dulu atau pilih jam lain.",
       );
     }
 
     if (counselorOverlap) {
       throw errors.conflict(
-        "Konselor sudah memiliki sesi terkonfirmasi pada waktu tersebut.",
+        "Konselor ini sudah punya sesi di jam tersebut. Silakan pilih jam atau konselor lain.",
       );
     }
 
@@ -229,7 +229,7 @@ export async function createBooking(input: {
 
       if (zoomOverlap) {
         throw errors.conflict(
-          "Sudah ada sesi Zoom lain pada waktu yang sama.",
+          "Jam ini sudah terpakai untuk sesi Zoom lain. Pilih jam berbeda atau ganti metode ke Chat.",
         );
       }
     }
